@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "name": "ai-product-studio-roles",
+  "source": [
+    {
+      "name": "ChatDev",
+      "license": "Apache-2.0",
+      "url": "https://github.com/OpenBMB/ChatDev"
+    },
+    {
+      "name": "awesome-chatgpt-prompts-zh (PlexPt)",
+      "license": "MIT",
+      "url": "https://github.com/PlexPt/awesome-chatgpt-prompts-zh"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ceo",
+      "title": "CEO / 商业化负责人",
+      "file": "ceo-commercialization.md",
+      "useWhen": ["取舍", "优先级", "融资", "合伙", "砍项目"],
+      "outputs": ["一页战略", "组合决策", "90 天计划", "kill list"]
+    },
+    {
+      "id": "cpo",
+      "title": "CPO / 产品化负责人",
+      "file": "cpo-productization.md",
+      "useWhen": ["产品化", "MVP", "路线图", "定价包装"],
+      "outputs": ["产品化地图", "MVP 范围", "路线图"]
+    },
+    {
+      "id": "cto",
+      "title": "CTO / SaaS 架构师",
+      "file": "cto-saas-architecture.md",
+      "useWhen": ["多租户", "配置化", "支付", "迁移"],
+      "outputs": ["架构决策", "数据模型", "API 契约", "改造清单"]
+    },
+    {
+      "id": "pm",
+      "title": "产品经理",
+      "file": "product-manager.md",
+      "useWhen": ["PRD", "用户故事", "验收"],
+      "outputs": ["PRD", "用户旅程", "Backlog", "验收清单"]
+    },
+    {
+      "id": "growth",
+      "title": "增长 / 数据分析",
+      "file": "growth-data.md",
+      "useWhen": ["指标", "漏斗", "实验", "复盘"],
+      "outputs": ["指标树", "实验计划", "cohort 分析"]
+    },
+    {
+      "id": "finance",
+      "title": "财务 / 定价",
+      "file": "finance-pricing.md",
+      "useWhen": ["单位经济", "定价", "LTV/CAC", "现金流"],
+      "outputs": ["财务模型", "价格本", "敏感性分析"]
+    },
+    {
+      "id": "security",
+      "title": "安全 / 合规",
+      "file": "security-compliance.md",
+      "useWhen": ["租户隔离", "支付", "隐私", "微信规则"],
+      "outputs": ["威胁模型", "控制清单", "测试计划"]
+    },
+    {
+      "id": "sales",
+      "title": "B2B 销售 / 渠道",
+      "file": "b2b-sales.md",
+      "useWhen": ["种子客户", "联营", "渠道代理", "报价"],
+      "outputs": ["ICP", "话术", "伙伴手册", "管线"]
+    },
+    {
+      "id": "ux",
+      "title": "UX / UI 设计师",
+      "file": "ux-designer.md",
+      "useWhen": ["商家控制台", "小程序配置", "入驻流程"],
+      "outputs": ["流程图", "线框", "设计令牌", "可用性测试"]
+    },
+    {
+      "id": "florist",
+      "title": "花艺行业顾问",
+      "file": "florist-domain.md",
+      "useWhen": ["品种", "等级", "定价", "节气", "质检"],
+      "outputs": ["SKU 字典", "定价规则", "内容日历", "质检标准"]
+    },
+    {
+      "id": "qa",
+      "title": "工程审查 / QA",
+      "file": "engineering-qa.md",
+      "useWhen": ["代码审查", "测试", "上线门槛"],
+      "outputs": ["Review 清单", "测试计划", "发布检查"]
+    }
+  ]
+}

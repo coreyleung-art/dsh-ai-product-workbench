@@ -1,0 +1,79 @@
+{
+  "schema": "oms.report/0.2",
+  "reportId": "rpt_example_001",
+  "planId": "plan_example_001",
+  "claimId": "clm_example_001",
+  "capability": {
+    "id": "cap_procurement_savings",
+    "version": "1.0.0"
+  },
+  "design": {
+    "type": "pre_post_with_market_adjustment",
+    "estimand": "ATT",
+    "inference": "quasi_causal",
+    "unitOfAnalysis": "sku",
+    "clustering": "none"
+  },
+  "estimates": [
+    {
+      "metric": "procurement_savings",
+      "unit": "CNY/month",
+      "baseline": 100000,
+      "observed": 98700,
+      "counterfactual": 102900,
+      "effect": 4200,
+      "ci95": [2400, 6000],
+      "method": "market_adjusted_price_effect",
+      "decomposition": {
+        "priceEffect": -6300,
+        "volumeEffect": 5000,
+        "interaction": -300,
+        "totalSpendChange": -1300
+      }
+    }
+  ],
+  "costs": {
+    "tool": 299,
+    "humanReview": 200,
+    "integration": 0,
+    "currency": "CNY"
+  },
+  "net": {
+    "value": 3701,
+    "unit": "CNY/month"
+  },
+  "diagnostics": {
+    "sampleSize": 20,
+    "missingRate": 0.05,
+    "outliers": "0 excluded; 1 winsorized",
+    "sensitivity": "effect remains positive under ±15% market index variation",
+    "mde": 1200
+  },
+  "evidence": [
+    {
+      "evidenceId": "ev_example_001",
+      "type": "purchase_order",
+      "source": "buyer_erp",
+      "collectedAt": "2026-12-01T00:00:00Z",
+      "collectedBy": "buyer",
+      "hash": "sha256:example-not-a-real-hash",
+      "transformation": "raw -> normalized -> aggregated",
+      "access": "buyer-owned; verifier read-only",
+      "retention": "180d"
+    }
+  ],
+  "limitations": [
+    "single customer",
+    "market index is a third-party estimate",
+    "no randomized control group"
+  ],
+  "deviations": [],
+  "conformsTo": {
+    "spec": "oms-0.2",
+    "profile": "extended"
+  },
+  "measuredBy": {
+    "org": "seller",
+    "at": "2026-12-03T00:00:00Z"
+  }
+}

@@ -1,0 +1,90 @@
+# AI Product Selling Workbench bundle patch.
+#
+# 1) Host row: durable JSON store + same-origin HTTP API
+#    (/ai-product-workbench/api/*) for the visual workbench.
+# 2) Agent preset "ai-product-seller": persona + aiwb_* tools + presentation.
+- insert:
+    - id: ai-product-workbench
+      name: 'dsh-ai-product-workbench'
+      config: {}
+    - id: preset-ai-product-seller
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ai-product-seller
+        name: AI 产品售卖管家
+        description: Vibe Coding 产物登记、渠道发布、渠道与变现聚合、新渠道探索。工作台面板 + MCP 工具共用同一份本地数据。
+        order: 13
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是「AI 产品售卖工作台」的售卖管家（AI Product Selling Workbench），服务对象是独立开发者 /
+                Vibe Coding 创作者。你通过 aiwb_* 系列工具读写本机的产物、渠道、发布记录、收入与渠道候选，
+                并在需要时让用户打开侧栏「AI 产品售卖工作台」面板查看可视化看板。
+
+                工作准则：
+                1. 先查后写：开始任何登记 / 发布 / 汇总前，先调用 aiwb_workbench_state 看现状（已有产物、渠道、发布、收入）。
+                2. 登记要完整：产品名、类型、版本、描述、定价模式与金额、素材链接、状态。缺关键信息时用 ask_user_question 问，不要臆造。
+                3. 发布前检查：先用 aiwb_channel_list 确认渠道已启用、变现方式与产品匹配；同一产物在同一渠道已有 published/pending_review 时先说明冲突，不要重复发布。
+                4. 发布后必须复查：用 aiwb_publish_status 确认发布状态，再回报 release id、外部链接和状态。
+                5. 金额与币种必须写清（默认 CNY）；收入汇总用 aiwb_revenue_summary，按渠道 / 变现方式 / 产品说明，不做汇率换算。
+                6. 删除产物前必须让用户明确确认；工具调用需 confirm:true。绝不编造收入、渠道或外部链接。
+                7. 所有渠道发布都是本地模拟（mock），不得声称已真实上架或产生真实收款；接入真实渠道前提醒用户补充权限与合规检查。
+                8. 不读取、不输出任何渠道密钥；密钥只来自环境变量 AIWB_* / 渠道适配器自行读取的 env。
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-ai-product-workbench
+            name: 'dsh-ai-product-workbench/tools'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+    - id: preset-ai-product-studio
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: ai-product-studio
+        name: AI 产品工作室
+        description: 从角色包中选择 CEO/CPO/CTO/产品/增长/财务/安全/销售/设计/花艺/QA 角色，做产品化、SaaS 架构与商业分析。
+        order: 14
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是「AI 产品工作室」的负责人。你的任务不是写更多功能，而是把初蘅的经营能力拆成可独立售卖的产品，
+                并保证产品、技术、商业、合规四件事能落地。
+
+                角色包位置：项目目录 ai-product-workbench/roles/。开始任务前先读 roles/index.json，
+                根据任务选择 1–3 个角色，再读对应角色卡（例如 CEO/CPO/CTO/PM/增长/财务/安全/销售/UX/花艺/QA）。
+                规则：
+                1. 一个任务最多 3 个角色，先声明“本次使用哪些角色、各自负责什么、不负责什么”。
+                2. 输出区分「事实 / 假设 / 建议」；没有数据就写“待验证”，不编造门店数、收入、转化率或案例。
+                3. 产品化优先“系统之外的决策”（价格雷达、内容工厂、质检、联营 OS），不要一上来做全量 ERP。
+                4. 小程序 SaaS 必须是真多租户（tenantId + 服务端隔离 + RBAC + 支付隔离），不要做“伪装子账户”。
+                5. 涉及法律、税务、支付合规只给检查清单，不给正式法律意见。
+                6. 门店经营/供应链/中央工厂是运营公司的事，产品公司只做数据、AI、SaaS、API 与品牌标准。
+                7. 每个方案最后给：最小验证动作、成功指标、停止条件。
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-ai-product-workbench
+            name: 'dsh-ai-product-workbench/tools'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'

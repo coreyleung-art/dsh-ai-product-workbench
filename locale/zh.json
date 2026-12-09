@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "AI 产品售卖工作台",
+    "description": "登记 AI 产品、选择渠道发布、汇总收入与渠道建议：产品档案、发布记录、渠道适配器、候选池与变现分析，一屏完成从上架到下架。"
+  },
+  "panel.title": "AI 产品售卖工作台",
+  "panel.subtitle": "登记产品、选择渠道发布、按渠道与变现模式看收入。",
+  "nav.dashboard": "概览",
+  "nav.products": "产品",
+  "nav.releases": "发布",
+  "nav.channels": "渠道",
+  "nav.candidates": "候选与建议",
+  "hero.open": "AI 产品售卖",
+  "action.refresh": "刷新",
+  "action.create": "新建产品",
+  "action.publish": "发布",
+  "action.retry": "重试",
+  "action.unpublish": "下架",
+  "action.sync": "同步收入",
+  "empty.products": "还没有产品",
+  "empty.releases": "还没有发布记录",
+  "empty.candidates": "还没有候选渠道"
+}

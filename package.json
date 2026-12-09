@@ -1,0 +1,82 @@
+{
+  "name": "dsh-ai-product-workbench",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AI product selling workbench: product registry, pluggable channel adapters, mock publishing, revenue aggregation, channel discovery, DSH panel, agent tools and a standalone MCP server.",
+  "exports": {
+    ".": "./index.js",
+    "./tools": "./lib/tools.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "lib",
+    "bin",
+    "locale/*.json",
+    "icon.svg",
+    "skill",
+    "roles",
+    "team",
+    "docs",
+    "scripts",
+    "README.md",
+    ".env.example",
+    "mcp.example.json"
+  ],
+  "bin": {
+    "ai-product-workbench-mcp": "./bin/ai-product-workbench-mcp.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/core.test.mjs && node tests/mcp.test.mjs && node tests/e2e.test.mjs",
+    "demo": "node scripts/demo.mjs",
+    "reset:data": "node scripts/reset-demo-data.mjs",
+    "import:candidates": "node scripts/import-revenue-candidates.mjs",
+    "mcp": "node bin/ai-product-workbench-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.5 <0.3.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  },
+  "license": "MIT",
+  "author": {
+    "name": "coreyleung"
+  },
+  "keywords": [
+    "dsh",
+    "product",
+    "marketplace",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coreyleung-art/dsh-ai-product-workbench.git"
+  },
+  "homepage": "https://github.com/coreyleung-art/dsh-ai-product-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/coreyleung-art/dsh-ai-product-workbench/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}

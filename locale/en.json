@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "title": "AI Product Selling Workbench",
+    "description": "Register AI products, publish to channels, and aggregate revenue and channel suggestions: product records, releases, channel adapters, candidate pipeline and monetization analysis in one panel."
+  },
+  "panel.title": "AI Product Selling Workbench",
+  "panel.subtitle": "Register products, publish to channels, and read revenue by channel and monetization.",
+  "nav.dashboard": "Overview",
+  "nav.products": "Products",
+  "nav.releases": "Releases",
+  "nav.channels": "Channels",
+  "nav.candidates": "Candidates",
+  "hero.open": "AI products",
+  "action.refresh": "Refresh",
+  "action.create": "New product",
+  "action.publish": "Publish",
+  "action.retry": "Retry",
+  "action.unpublish": "Unpublish",
+  "action.sync": "Sync revenue",
+  "empty.products": "No products yet",
+  "empty.releases": "No releases yet",
+  "empty.candidates": "No candidates yet"
+}

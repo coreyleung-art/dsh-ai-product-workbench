@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI 原生风险网络：架构图与业务拓扑</title>
+<style>
+  :root{
+    --bg:#0b0f14;--panel:#121821;--panel2:#17202b;--line:#263241;
+    --text:#e6edf7;--muted:#93a4b8;--dim:#6b7c91;
+    --gold:#f5c45e;--red:#ff7a7a;--teal:#5eead4;--violet:#a78bfa;--blue:#60a5fa;--green:#86efac;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;color:var(--text);line-height:1.55;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 500px at 8% -8%,rgba(167,139,250,.16),transparent 60%),
+      radial-gradient(900px 500px at 96% 0%,rgba(94,234,212,.10),transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1280px;margin:0 auto;padding:44px 26px 70px}
+  .hero{display:flex;justify-content:space-between;gap:26px;align-items:flex-end;flex-wrap:wrap;margin-bottom:22px}
+  .eyebrow{color:var(--gold);font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+  h1{font-size:clamp(26px,3.2vw,44px);line-height:1.12;margin:10px 0;letter-spacing:-.03em}
+  .sub{color:var(--muted);max-width:780px;font-size:15px}
+  .sub b{color:var(--text)}
+  .legend{display:flex;gap:9px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.02);padding:7px 10px;border-radius:999px;color:var(--muted);font-size:12px;white-space:nowrap}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .dot.money{background:var(--gold)}.dot.risk{background:var(--red)}.dot.data{background:var(--teal)}.dot.blue{background:var(--blue)}
+  .section{margin-top:30px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0)),var(--panel);border-radius:20px;padding:24px;box-shadow:0 22px 60px rgba(0,0,0,.28)}
+  .section-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+  h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .kicker{color:var(--muted);font-size:13px;margin-top:4px}
+  .tag{border:1px solid var(--line);color:var(--muted);font-size:12px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .tag.hot{color:var(--gold);border-color:rgba(245,196,94,.35);background:rgba(245,196,94,.06)}
+  .stack{display:flex;flex-direction:column;gap:0}
+  .layer{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border-radius:14px;padding:14px 16px;position:relative}
+  .layer .k{color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .layer h3{margin:5px 0 4px;font-size:15px}
+  .layer p{margin:0;color:var(--muted);font-size:12.5px}
+  .layer.governance{border-color:rgba(245,196,94,.38);background:linear-gradient(180deg,rgba(245,196,94,.09),rgba(245,196,94,.02))}
+  .layer.principal{border-color:rgba(96,165,250,.35);background:linear-gradient(180deg,rgba(96,165,250,.08),rgba(96,165,250,.02))}
+  .layer.agents{border-color:rgba(167,139,250,.42);background:linear-gradient(180deg,rgba(167,139,250,.12),rgba(167,139,250,.03))}
+  .layer.protocol{border-color:rgba(94,234,212,.35);background:linear-gradient(180deg,rgba(94,234,212,.08),rgba(94,234,212,.02))}
+  .layer.risk{border-color:rgba(255,122,122,.38);background:linear-gradient(180deg,rgba(255,122,122,.09),rgba(255,122,122,.02))}
+  .down{display:flex;justify-content:center;color:var(--dim);font-size:18px;line-height:22px;height:22px}
+  .agent-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--muted);flex:1 1 150px}
+  .chip b{display:block;color:var(--text);font-size:12.5px;margin-bottom:2px}
+  .protocol-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .proto{border:1px solid rgba(94,234,212,.25);background:rgba(94,234,212,.05);border-radius:999px;padding:6px 10px;font-size:11.5px;color:var(--muted)}
+  .topology{display:grid;grid-template-columns:1fr 1.25fr 1fr;grid-template-rows:auto auto auto;gap:12px;margin-top:8px}
+  .role{border:1px solid var(--line);background:rgba(255,255,255,.02);border-radius:14px;padding:12px;min-height:96px}
+  .role .k{color:var(--dim);font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+  .role h3{margin:5px 0 4px;font-size:14px}
+  .role p{margin:0;color:var(--muted);font-size:12px}
+  .role.center{grid-column:2;grid-row:2;border-color:rgba(167,139,250,.5);background:linear-gradient(180deg,rgba(167,139,250,.16),rgba(167,139,250,.04));display:flex;flex-direction:column;justify-content:center}
+  .role.center h3{font-size:16px}
+  .r1c1{grid-column:1;grid-row:1}.r1c2{grid-column:2;grid-row:1}.r1c3{grid-column:3;grid-row:1}
+  .r2c1{grid-column:1;grid-row:2}.r2c3{grid-column:3;grid-row:2}
+  .r3c1{grid-column:1;grid-row:3}.r3c2{grid-column:2;grid-row:3}.r3c3{grid-column:3;grid-row:3}
+  .role.supply{border-color:rgba(96,165,250,.35)}.role.demand{border-color:rgba(96,165,250,.35)}
+  .role.dist{border-color:rgba(94,234,212,.3)}.role.verify{border-color:rgba(94,234,212,.3)}
+  .role.underwrite{border-color:rgba(255,122,122,.3)}.role.capital{border-color:rgba(255,122,122,.3)}
+  .role.gov{border-color:rgba(245,196,94,.35)}
+  .flowtable{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}
+  .flowtable th,.flowtable td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top}
+  .flowtable th{color:var(--dim);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  .flowtable td:first-child{color:var(--muted);white-space:nowrap}
+  .flowtable b{color:var(--text)}
+  .formula{margin-top:16px;border:1px dashed rgba(245,196,94,.4);border-radius:14px;padding:16px;background:rgba(245,196,94,.05);color:var(--muted);font-size:13px}
+  .formula b{color:var(--gold);font-size:15px}
+  .formula .big{color:var(--text);font-size:16px;font-weight:700;letter-spacing:.01em;margin:8px 0}
+  .callout{margin-top:14px;border-left:3px solid var(--gold);background:rgba(245,196,94,.06);padding:11px 13px;border-radius:0 10px 10px 0;color:var(--muted);font-size:12.5px}
+  .callout b{color:var(--text)}
+  .callout.red{border-left-color:var(--red);background:rgba(255,122,122,.06)}
+  .callout.teal{border-left-color:var(--teal);background:rgba(94,234,212,.06)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .mini{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+  .mini h4{margin:0 0 8px;font-size:13px}
+  .mini p{margin:0;color:var(--muted);font-size:12.5px}
+  .mini .big{font-size:18px;color:var(--text);font-weight:700;margin:6px 0}
+  .foot{margin-top:26px;color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .bigline{margin:26px 0 0;padding:18px 20px;border-radius:16px;border:1px solid rgba(167,139,250,.35);background:linear-gradient(90deg,rgba(167,139,250,.12),rgba(94,234,212,.06));font-size:15px;color:var(--text)}
+  .bigline b{color:var(--gold)}
+  @media(max-width:860px){
+    .wrap{padding:28px 14px 50px}.section{padding:17px}
+    .topology{grid-template-columns:1fr;grid-template-rows:none}
+    .role.center,.r1c1,.r1c2,.r1c3,.r2c1,.r2c3,.r3c1,.r3c2,.r3c3{grid-column:1;grid-row:auto}
+    .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">AI-Native Risk Network / Architecture</div>
+      <h1>AI 原生风险网络<br/>架构图与业务拓扑</h1>
+      <p class="sub">核心不是“众包核保”，而是 <b>把风险生产拆成可计量任务</b>：成本按任务付，收益按角色分，责任由 principal + 保证金 + 持牌方 + 治理锁定。</p>
+    </div>
+    <div class="legend">
+      <span class="pill"><span class="dot money"></span>钱流</span>
+      <span class="pill"><span class="dot risk"></span>风险/责任</span>
+      <span class="pill"><span class="dot data"></span>证据/数据</span>
+      <span class="pill"><span class="dot blue"></span>授权/任务</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>01 · 架构图：五层协议栈</h2>
+        <div class="kicker">从人类授权，到 Agent 任务，到证据、结算与风险资本</div>
+      </div>
+      <div class="tag hot">Protocol Stack</div>
+    </div>
+
+    <div class="stack">
+      <div class="layer governance">
+        <div class="k">L5 · Governance</div>
+        <h3>治理层：标准 / 审计 / 申诉 / 撤销</h3>
+        <p>标准版本、测试套件、认证撤销、利益冲突披露。商业排名与认证分离。</p>
+      </div>
+      <div class="down">↓ 规则 / 审计</div>
+      <div class="layer principal">
+        <div class="k">L4 · Principal</div>
+        <h3>委托层：人类 / 企业 / 预算 / 授权</h3>
+        <p>设定 mandate：预算、风险上限、可接受结果、审批阈值。Agent 不是法律主体，责任归 principal。</p>
+      </div>
+      <div class="down">↓ 授权 / 限额</div>
+      <div class="layer agents">
+        <div class="k">L3 · Agents</div>
+        <h3>Agent 层：供给 / 分发 / 验证 / 核保 / 买方</h3>
+        <div class="agent-row">
+          <div class="chip"><b>供给 Agent</b>挂能力、交付、产证据</div>
+          <div class="chip"><b>分发 Agent</b>找需求、匹配、转化</div>
+          <div class="chip"><b>验证 Agent</b>采集、抽样、复核</div>
+          <div class="chip"><b>核保 Agent</b>评分、定价建议</div>
+          <div class="chip"><b>买方 Agent</b>采购、比价、验收</div>
+        </div>
+      </div>
+      <div class="down">↓ 任务 / 证据 / 结算</div>
+      <div class="layer protocol">
+        <div class="k">L2 · Protocol</div>
+        <h3>协议层：身份 / 合同 / 证据 / 结算 / 争议</h3>
+        <div class="protocol-row">
+          <span class="proto">Agent Identity</span>
+          <span class="proto">Capability Card</span>
+          <span class="proto">Task Contract</span>
+          <span class="proto">Evidence / Hash</span>
+          <span class="proto">Settlement / Escrow</span>
+          <span class="proto">Dispute / Appeal</span>
+        </div>
+      </div>
+      <div class="down">↓ 承保 / 赔付 / 追偿</div>
+      <div class="layer risk">
+        <div class="k">L1 · Risk Capital</div>
+        <h3>风险层：保证金 / 托管 / MGA / 保险 / 再保</h3>
+        <p>Agent/开发者先押保证金；持牌 MGA/保险做承保决定、签单、赔付；再保/资本承担组合风险。平台不承担最终风险。</p>
+      </div>
+    </div>
+
+    <div class="formula">
+      <b>可追责不是“打分”，而是六个东西同时成立：</b>
+      <div class="big">Identity × Authority × Evidence × Bond × Recourse × Governance</div>
+      <div>评分只是定价/分配信号；未来收益只是可扣回来源。没有保证金/追索/持牌方，就没有真正的可追责。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>02 · 业务拓扑：多边 Agent 网络</h2>
+        <div class="kicker">不是单边平台，也不是简单双边；是供给、需求、分发、验证、核保、资本的 mesh</div>
+      </div>
+      <div class="tag">Mesh</div>
+    </div>
+
+    <div class="topology">
+      <div class="role dist r1c1">
+        <div class="k">Distribution</div>
+        <h3>分发 Agent</h3>
+        <p>自媒体 / 渠道 / 代理；拿专属链接、内容、归因，按核实结果分润。</p>
+      </div>
+      <div class="role supply r1c2">
+        <div class="k">Supply</div>
+        <h3>供给 Agent</h3>
+        <p>开发者 / 产品；挂能力卡、结果合同、价格、证据接口。</p>
+      </div>
+      <div class="role demand r1c3">
+        <div class="k">Demand</div>
+        <h3>需求 Agent</h3>
+        <p>买家 / 企业；采购、比价、验收、续约，代表 principal 的预算与风险偏好。</p>
+      </div>
+
+      <div class="role verify r2c1">
+        <div class="k">Verification</div>
+        <h3>验证 Agent</h3>
+        <p>众包采集、抽样、复核、审计；押保证金，盲审 + 飞行检查。</p>
+      </div>
+      <div class="role center r2c2">
+        <div class="k">Protocol / Platform</div>
+        <h3>路由 · 计量 · 结算</h3>
+        <p>任务匹配、证据校验、分润、托管、争议、声誉。不是最终承保人。</p>
+      </div>
+      <div class="role underwrite r2c3">
+        <div class="k">Underwriting</div>
+        <h3>核保 Agent</h3>
+        <p>风险评分、定价建议、异常识别；<b>持牌方终审</b>，Agent 不签单。</p>
+      </div>
+
+      <div class="role capital r3c1">
+        <div class="k">Capital</div>
+        <h3>保证金 / 托管</h3>
+        <p>Agent/开发者押金、分润 holdback、赔付准备金；出错可扣。</p>
+      </div>
+      <div class="role gov r3c2">
+        <div class="k">Governance</div>
+        <h3>标准 / 审计</h3>
+        <p>开放 RFC、测试套件、认证撤销、申诉、利益冲突披露。</p>
+      </div>
+      <div class="role capital r3c3">
+        <div class="k">Risk Carrier</div>
+        <h3>MGA / 保险 / 再保</h3>
+        <p>承保决定、保单、赔付、资本；平台只提供证据与路由。</p>
+      </div>
+    </div>
+
+    <table class="flowtable">
+      <thead><tr><th>流</th><th>从</th><th>到</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>价值流</td><td>供给 Agent</td><td>需求 Agent</td><td>产品 / 服务 / 结果</td></tr>
+        <tr><td>分发流</td><td>分发 Agent</td><td>需求 Agent</td><td>注意力 / 线索 / 成交</td></tr>
+        <tr><td>证据流</td><td>验证 Agent</td><td>平台 / 核保</td><td>数据 / 样本 / 报告 / 哈希</td></tr>
+        <tr><td>资金流</td><td>买家 / 开发者</td><td>平台 / 各角色</td><td>付款 / 分润 / 保费</td></tr>
+        <tr><td>风险流</td><td>买家 / 开发者</td><td>保证金 / 保险 / 再保</td><td>赔付 / 追偿 / 再保</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>03 · 成本、收益、责任怎么分</h2>
+        <div class="kicker">Token 是成本，服务费是报酬，保费是风险价格；三者不能混</div>
+      </div>
+      <div class="tag hot">Economics</div>
+    </div>
+
+    <div class="grid2">
+      <div class="mini">
+        <h4>Token / 算力</h4>
+        <div class="big">成本</div>
+        <p>Agent 做验证/核保消耗的推理与计算；按任务/调用计费，进入服务成本。</p>
+      </div>
+      <div class="mini">
+        <h4>服务费</h4>
+        <div class="big">报酬</div>
+        <p>验证/核保作业的固定费 + 质量奖金；不是保费分成。</p>
+      </div>
+      <div class="mini">
+        <h4>风险分成</h4>
+        <div class="big">资本回报</div>
+        <p>只有持牌/资本方承担风险才拿；Agent 不能因为“用了 token”就分保费。</p>
+      </div>
+      <div class="mini">
+        <h4>分发佣金</h4>
+        <div class="big">获客回报</div>
+        <p>CPS/CPA/RevShare；按核实结果结算，不是按曝光/点击。</p>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <b>关键纠正：</b>“承担 token 消耗，获得保费分成”不成立。Token 是生产成本，保费是风险价格；只有承担承保风险/资本的持牌方，才拿风险分成。
+    </div>
+    <div class="callout teal">
+      <b>AI 原生保险的定义：</b>不是“AI 发保单”，而是“AI 生产风险证据、AI 路由任务、持牌方承担风险、principal 承担法律责任”的网络。
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>04 · AI 对 AI：任务生命周期</h2>
+        <div class="kicker">人类在边界上授权，Agent 在协议内协作</div>
+      </div>
+      <div class="tag">Agent-to-Agent</div>
+    </div>
+
+    <div class="stack">
+      <div class="layer agents">
+        <div class="k">Step 1 · Demand</div>
+        <h3>需求 Agent 发任务</h3>
+        <p>目标、预算、验收、风险上限；由 principal 的 mandate 约束。</p>
+      </div>
+      <div class="down">↓</div>
+      <div class="layer protocol">
+        <div class="k">Step 2 · Route</div>
+        <h3>平台路由</h3>
+        <p>按能力、价格、声誉、容量、冲突隔离匹配供给/验证 Agent。</p>
+      </div>
+      <div class="down">↓</div>
+      <div class="layer principal">
+        <div class="k">Step 3 · Mandate</div>
+        <h3>Agent 接单 + 押保证金</h3>
+        <p>在授权范围内行动；超出预算/风险阈值 → 人类审批。</p>
+      </div>
+      <div class="down">↓</div>
+      <div class="layer protocol">
+        <div class="k">Step 4 · Evidence</div>
+        <h3>交付 + 证据</h3>
+        <p>签名日志、样本、哈希、复算脚本；验证 Agent 复核/抽样。</p>
+      </div>
+      <div class="down">↓</div>
+      <div class="layer risk">
+        <div class="k">Step 5 · Settle</div>
+        <h3>结算 / 分润 / 扣回</h3>
+        <p>托管释放、holdback、争议扣回；结果写回声誉与定价。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bigline">
+    <b>一句话：</b>把核保成本众包出去，可以；把核保责任众包出去，不行。AI 原生保险 = 证据由 Agent 生产、任务由网络路由、风险由持牌方承担、责任由 principal 锁定。
+  </div>
+
+  <div class="foot">
+    <div>Architecture view · not to scale · 2026</div>
+    <div>Token ≠ premium · Score ≠ accountability</div>
+  </div>
+
+</div>
+</body>
+</html>

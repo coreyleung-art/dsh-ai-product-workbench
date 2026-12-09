@@ -1,0 +1,11 @@
+# Runtime data (seeded automatically on first run)
+data/
+*.tmp
+*.tmp-*
+.tmp-*
+
+# Test / editor noise
+node_modules/
+coverage/
+*.log
+.DS_Store
