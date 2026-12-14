@@ -201,7 +201,7 @@
 > 可复现导入（幂等，按名称去重）：
 >
 > ```powershell
-> $env:AIWB_DATA_DIR = 'C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench'
+> $env:AIWB_DATA_DIR = 'C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench'
 > node scripts/import-revenue-candidates.mjs
 > ```
 

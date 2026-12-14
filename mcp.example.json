@@ -1,13 +1,13 @@
 {
   "mcpServers": {
     "ai-product-workbench": {
-      "command": "C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "command": "C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
       "args": [
-        "C:\\Users\\LENOVO\\Documents\\deepseek-harness\\default-workspace\\ai-product-workbench\\bin\\ai-product-workbench-mcp.mjs"
+        "C:\\Users\\YOUR_USERNAME\\Documents\\deepseek-harness\\default-workspace\\ai-product-workbench\\bin\\ai-product-workbench-mcp.mjs"
       ],
       "env": {
-        "AIWB_DATA_DIR": "C:\\Users\\LENOVO\\.dsh\\profiles\\desktop\\ai-product-workbench",
-        "AIWB_ADAPTER_DIR": "C:\\Users\\LENOVO\\aiwb-adapters",
+        "AIWB_DATA_DIR": "C:\\Users\\YOUR_USERNAME\\.dsh\\profiles\\desktop\\ai-product-workbench",
+        "AIWB_ADAPTER_DIR": "C:\\Users\\YOUR_USERNAME\\aiwb-adapters",
         "AIWB_CURRENCY": "CNY",
         "AIWB_MCP_DEBUG": ""
       }

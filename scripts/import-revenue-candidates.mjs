@@ -3,7 +3,7 @@
  * 把调研报告中的渠道候选写入工作台（幂等：按名称去重）。
  *
  * 用法：
- *   $env:AIWB_DATA_DIR = 'C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench'
+ *   $env:AIWB_DATA_DIR = 'C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench'
  *   node scripts/import-revenue-candidates.mjs
  *
  * 说明：只是候选池数据，不会接入真实支付，也不会改变已发布记录。

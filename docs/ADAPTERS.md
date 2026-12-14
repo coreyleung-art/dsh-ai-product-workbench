@@ -146,7 +146,7 @@ export default {
 
 ```powershell
 # 建议放到工作区外的私有目录，或用环境变量指向的目录
-$dir = 'C:\Users\LENOVO\aiwb-adapters'
+$dir = 'C:\Users\YOUR_USERNAME\aiwb-adapters'
 New-Item -ItemType Directory -Force -Path $dir | Out-Null
 notepad "$dir\my-market.adapter.mjs"
 ```
@@ -222,8 +222,8 @@ export default {
 DSH 与 MCP 是两个进程，**都要配**（否则面板有渠道、MCP 没有）：
 
 ```powershell
-$env:AIWB_ADAPTER_DIR = 'C:\Users\LENOVO\aiwb-adapters'
-$env:AIWB_DATA_DIR    = 'C:\Users\LENOVO\aiwb-data'
+$env:AIWB_ADAPTER_DIR = 'C:\Users\YOUR_USERNAME\aiwb-adapters'
+$env:AIWB_DATA_DIR    = 'C:\Users\YOUR_USERNAME\aiwb-data'
 ```
 
 ```bash
@@ -292,7 +292,7 @@ console.log(release.status, release.externalUrl);
 运行：
 
 ```powershell
-$env:AIWB_ADAPTER_DIR = 'C:\Users\LENOVO\aiwb-adapters'
+$env:AIWB_ADAPTER_DIR = 'C:\Users\YOUR_USERNAME\aiwb-adapters'
 $env:MY_MARKET_TOKEN  = 'dummy-token-for-smoke'
 node my-market.smoke.mjs
 ```

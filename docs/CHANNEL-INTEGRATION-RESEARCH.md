@@ -22,7 +22,7 @@
 
 ```powershell
 cd ai-product-workbench
-$env:AIWB_DATA_DIR = 'C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench'
+$env:AIWB_DATA_DIR = 'C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench'
 npm run reset:data -- --yes
 ```
 

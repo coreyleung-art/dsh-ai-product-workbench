@@ -2,7 +2,7 @@
 
 > 这是一个**案例推演**，不是对当班产品的实测，也不是接入承诺。  
 > 产品信息来自当班公开页面（2026-11-06，v1.9.0）：  
-> [首页](https://mtm.meetfunbp.com/) · [智能体接入指南](https://mtm.meetfunbp.com/agent)
+> [首页](https://mtm.example.com/) · [智能体接入指南](https://mtm.example.com/agent)
 
 ## 0. 一句话结论
 

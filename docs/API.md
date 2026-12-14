@@ -152,7 +152,7 @@ Invoke-RestMethod http://127.0.0.1:60459/ai-product-workbench/api/health
 ```
 
 ```json
-{ "ok": true, "version": "1.0.0", "dataDir": "C:\\Users\\LENOVO\\.dsh\\profiles\\desktop\\ai-product-workbench" }
+{ "ok": true, "version": "1.0.0", "dataDir": "C:\\Users\\YOUR_USERNAME\\.dsh\\profiles\\desktop\\ai-product-workbench" }
 ```
 
 ### 1.4 全量状态
@@ -171,7 +171,7 @@ Invoke-RestMethod http://127.0.0.1:60459/ai-product-workbench/api/state
     "demo": true,
     "seedVersion": 1,
     "version": "1.0.0",
-    "dataDir": "C:\\Users\\LENOVO\\.dsh\\profiles\\desktop\\ai-product-workbench"
+    "dataDir": "C:\\Users\\YOUR_USERNAME\\.dsh\\profiles\\desktop\\ai-product-workbench"
   },
   "products": [],
   "channels": [],
@@ -584,7 +584,7 @@ Invoke-RestMethod 'http://127.0.0.1:60459/ai-product-workbench/api/suggestions?p
   "releases": [],
   "dashboard": { "products": 3, "ready": 1, "listed": 2, "releases": 4, "published": 3, "pending": 0, "failed": 1, "revenue": 493, "currency": "CNY", "mixedCurrency": false },
   "suggestions": [],
-  "dataDir": "C:\\Users\\LENOVO\\.dsh\\ai-product-workbench"
+  "dataDir": "C:\\Users\\YOUR_USERNAME\\.dsh\\ai-product-workbench"
 }
 ```
 

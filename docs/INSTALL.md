@@ -20,11 +20,11 @@ node --version
 若提示找不到命令，用 DSH 自带 Node 的绝对路径（下称 `<NODE>`）：
 
 ```text
-C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
+C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe
 ```
 
 ```powershell
-& 'C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe' --version
+& 'C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe' --version
 ```
 
 ---
@@ -37,7 +37,7 @@ C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node
 
 ```text
 action:  install_bundle
-target:  C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+target:  C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 ```
 
 `target` 必须是**包目录的绝对路径**（含 `package.json` 的那一层），不要指向压缩包或仓库根。
@@ -93,8 +93,8 @@ target: dsh-ai-product-workbench
 要清空演示数据、开始真实记账（会先自动备份）：
 
 ```powershell
-cd C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
-$env:AIWB_DATA_DIR = 'C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench'
+cd C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
+$env:AIWB_DATA_DIR = 'C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench'
 npm run reset:data -- --yes
 ```
 
@@ -110,7 +110,7 @@ npm run reset:data -- --yes
 ### 2.1 先自检
 
 ```powershell
-cd C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+cd C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 node bin\ai-product-workbench-mcp.mjs --selftest
 node bin\ai-product-workbench-mcp.mjs --check
 ```
@@ -125,13 +125,13 @@ node bin\ai-product-workbench-mcp.mjs --check
 {
   "mcpServers": {
     "ai-product-workbench": {
-      "command": "C:\\Users\\LENOVO\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
+      "command": "C:\\Users\\YOUR_USERNAME\\.dsh\\dsh-runtimes\\dsh-primary-runtime\\dependencies\\node\\bin\\node.exe",
       "args": [
-        "C:\\Users\\LENOVO\\Documents\\deepseek-harness\\default-workspace\\ai-product-workbench\\bin\\ai-product-workbench-mcp.mjs"
+        "C:\\Users\\YOUR_USERNAME\\Documents\\deepseek-harness\\default-workspace\\ai-product-workbench\\bin\\ai-product-workbench-mcp.mjs"
       ],
       "env": {
-        "AIWB_DATA_DIR": "C:\\Users\\LENOVO\\.dsh\\profiles\\desktop\\ai-product-workbench",
-        "AIWB_ADAPTER_DIR": "C:\\Users\\LENOVO\\aiwb-adapters",
+        "AIWB_DATA_DIR": "C:\\Users\\YOUR_USERNAME\\.dsh\\profiles\\desktop\\ai-product-workbench",
+        "AIWB_ADAPTER_DIR": "C:\\Users\\YOUR_USERNAME\\aiwb-adapters",
         "AIWB_CURRENCY": "CNY"
       }
     }
@@ -177,11 +177,11 @@ node bin\ai-product-workbench-mcp.mjs --check
       config:
         serverName: ai-product-workbench
         transport: stdio
-        command: 'C:/Users/LENOVO/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe'
+        command: 'C:/Users/YOUR_USERNAME/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/node/bin/node.exe'
         args:
-          - 'C:/Users/LENOVO/Documents/deepseek-harness/default-workspace/ai-product-workbench/bin/ai-product-workbench-mcp.mjs'
+          - 'C:/Users/YOUR_USERNAME/Documents/deepseek-harness/default-workspace/ai-product-workbench/bin/ai-product-workbench-mcp.mjs'
         env:
-          AIWB_DATA_DIR: 'C:/Users/LENOVO/.dsh/profiles/desktop/ai-product-workbench'
+          AIWB_DATA_DIR: 'C:/Users/YOUR_USERNAME/.dsh/profiles/desktop/ai-product-workbench'
         failOnStartupError: false
 ```
 
@@ -211,8 +211,8 @@ node bin\ai-product-workbench-mcp.mjs --check
 ### 4.1 复制
 
 ```powershell
-$src = 'C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench\skill\ai-product-selling-workbench'
-$dst = 'C:\Users\LENOVO\.agents\skills\ai-product-selling-workbench'
+$src = 'C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench\skill\ai-product-selling-workbench'
+$dst = 'C:\Users\YOUR_USERNAME\.agents\skills\ai-product-selling-workbench'
 New-Item -ItemType Directory -Force -Path (Split-Path $dst) | Out-Null
 Copy-Item -Recurse -Force $src $dst
 ```
@@ -282,7 +282,7 @@ PowerShell 的 `$env:` 只对当前进程有效；要持久化，用「系统属
 ### 6.1 demo
 
 ```powershell
-cd C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+cd C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 node scripts\demo.mjs
 node scripts\demo.mjs --data-dir C:\temp\aiwb-demo
 ```

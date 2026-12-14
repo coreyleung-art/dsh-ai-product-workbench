@@ -3,7 +3,7 @@
  * 清空工作台的示例数据，进入“真实记账”模式。
  *
  * 用法：
- *   $env:AIWB_DATA_DIR = 'C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench'
+ *   $env:AIWB_DATA_DIR = 'C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench'
  *   node scripts/reset-demo-data.mjs --yes
  *
  * 行为：

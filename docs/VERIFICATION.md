@@ -8,11 +8,11 @@
 
 | 项 | 值 |
 |---|---|
-| 工作区 | `C:\Users\LENOVO\Documents\deepseek-harness\default-workspace` |
+| 工作区 | `C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace` |
 | 插件目录 | `ai-product-workbench` |
 | Node | v24.21.0 |
 | DSH Web GUI | `http://127.0.0.1:60459` |
-| 验收数据目录 | `C:\Users\LENOVO\.dsh\profiles\desktop\ai-product-workbench` |
+| 验收数据目录 | `C:\Users\YOUR_USERNAME\.dsh\profiles\desktop\ai-product-workbench` |
 
 ## 1. 自动化测试
 
@@ -98,7 +98,7 @@ externalUrl = https://mock.local/podcast/prd_4
 `ai-product-selling-workbench` 已复制到：
 
 - `skills/ai-product-selling-workbench/SKILL.md`（工作区，便于随仓库交付）
-- `C:\Users\LENOVO\.agents\skills\ai-product-selling-workbench\SKILL.md`（本机技能目录）
+- `C:\Users\YOUR_USERNAME\.agents\skills\ai-product-selling-workbench\SKILL.md`（本机技能目录）
 
 当前会话的技能目录已出现 `ai-product-selling-workbench`，description 与 SKILL.md 一致。智能体可按其中 0–4 步执行登记、发布门槛检查、MCP 发布、收入复盘。
 

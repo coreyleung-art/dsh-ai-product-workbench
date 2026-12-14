@@ -89,7 +89,7 @@ DSH Agent ──aiwb_* Host 工具───────────────�
 前置：**Node ≥ 20**（DSH 桌面端自带的 Node 也可以）。零第三方依赖，不需要 `pnpm install`。
 
 > 本机 PATH 里可能没有 `node`。若 `node --version` 报「找不到命令」，把下文的 `node` 换成 DSH 自带 Node 的绝对路径，例如
-> `C:\Users\LENOVO\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`。
+> `C:\Users\YOUR_USERNAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\node\bin\node.exe`。
 
 ### 方式一：装进 DSH（推荐）
 
@@ -97,13 +97,13 @@ DSH Agent ──aiwb_* Host 工具───────────────�
 
 ```powershell
 # Windows PowerShell（路径按你的实际工作区替换）
-plugin_manager  action=install_bundle  target=C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+plugin_manager  action=install_bundle  target=C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 ```
 
 ```text
 # 等价的工具调用参数（GUI / 工具面板）
 action: install_bundle
-target: C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+target: C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 ```
 
 安装后：
@@ -135,7 +135,7 @@ node bin/ai-product-workbench-mcp.mjs
 ### 方式三：零依赖 demo（不装 DSH、不启 MCP）
 
 ```powershell
-cd C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench
+cd C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench
 node scripts\demo.mjs                                  # 用临时目录
 node scripts\demo.mjs --data-dir C:\temp\aiwb-demo     # 用指定目录（会保留数据）
 ```

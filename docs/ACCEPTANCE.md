@@ -8,7 +8,7 @@
 
 | 项 | 值 |
 |---|---|
-| 插件目录 | `C:\Users\LENOVO\Documents\deepseek-harness\default-workspace\ai-product-workbench` |
+| 插件目录 | `C:\Users\YOUR_USERNAME\Documents\deepseek-harness\default-workspace\ai-product-workbench` |
 | DSH Web GUI | `http://127.0.0.1:<DSH_PORT>`（以当前会话为准，示例 `60459`） |
 | HTTP 前缀 | `/ai-product-workbench/api` |
 | 写保护头 | `x-ai-product-workbench: 1` |
@@ -183,7 +183,7 @@ Invoke-RestMethod 'http://127.0.0.1:60459/ai-product-workbench/api/releases?prod
 ### 前置
 
 1. 技能已就位（二选一）：
-   - 复制 `skill/ai-product-selling-workbench/` 到 `C:\Users\LENOVO\.agents\skills\ai-product-selling-workbench\`；
+   - 复制 `skill/ai-product-selling-workbench/` 到 `C:\Users\YOUR_USERNAME\.agents\skills\ai-product-selling-workbench\`；
    - 或复制到项目的 `.dsh/skills/`。
 2. 重启 DSH（或等技能目录 watcher 刷新），确认新会话的技能目录里有 `ai-product-selling-workbench`。
 3. 新建会话，模式选「AI 产品售卖管家」。
